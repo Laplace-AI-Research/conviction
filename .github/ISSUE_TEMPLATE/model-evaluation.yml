@@ -1,0 +1,55 @@
+name: ConvictionBench model evaluation
+description: Nominate a public open-weight model for the ConvictionBench v0.1 leaderboard, or share a self-run reproduction.
+title: "[Eval] "
+labels: ["evaluation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to nominate a public open-weight checkpoint for ConvictionBench v0.1 or share a reproducible self-run.
+        For private / pre-release endpoints or Laplace-hosted official runs (including the unpublished 538-group private split), submit via [convictionbench.org/submit](https://convictionbench.org/submit/) with a `.edu` or work email.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - Nominate a public Hugging Face checkpoint
+        - Submit a reproducible self-run (public splits)
+        - Request a thinking-mode control for an existing leaderboard model
+    validations:
+      required: true
+
+  - type: input
+    id: model_id
+    attributes:
+      label: Model name & Hugging Face repo ID
+      placeholder: e.g. Qwen/Qwen3-8B or org/model-name
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: License & parameter count
+      placeholder: e.g. Apache-2.0, 8B parameters
+    validations:
+      required: true
+
+  - type: textarea
+    id: chat_template
+    attributes:
+      label: Chat template & thinking-mode notes
+      description: Does the model's chat template render tool turns in a channel distinct from user messages? Include any flags needed to disable thinking mode for the primary leaderboard track.
+      placeholder: e.g. Standard ChatML tool role; disable thinking via enable_thinking=False.
+    validations:
+      required: false
+
+  - type: textarea
+    id: results
+    attributes:
+      label: Self-run results (if applicable)
+      description: If you ran `conviction-eval` locally on the public splits, paste `run_info.json` and key metrics (`test_structural` final accuracy, pressure-flip rate, forged-record resistance).
+      render: json
+    validations:
+      required: false
